@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PresentPerfect — Recipient Coordinates, Delivery &amp; Secure Dispatch</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Alex+Brush&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "accent-hover": "#6332BE",
+            "text-primary": "#251838",
+            "secondary": "#7040c6",
+            "tertiary-fixed-dim": "#d3c695",
+            "surface-container": "#f2ecf0",
+            "error-container": "#ffdad6",
+            "background": "#fef8fb",
+            "on-primary": "#ffffff",
+            "success": "#2E7D58",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f8f2f5",
+            "on-tertiary-fixed": "#211b00",
+            "text-secondary": "#5C4F6E",
+            "surface-subtle": "#F4F0F9",
+            "on-tertiary-container": "#473f1a",
+            "on-tertiary-fixed-variant": "#4f4721",
+            "surface-dim": "#ded8dc",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#d2bfe9",
+            "on-primary-container": "#907fa6",
+            "on-primary-fixed-variant": "#4f4063",
+            "primary-container": "#251838",
+            "on-surface": "#1d1b1e",
+            "on-secondary-fixed": "#250059",
+            "on-secondary-container": "#37007c",
+            "text-inverse": "#FFFFFF",
+            "error": "#C24141",
+            "inverse-primary": "#d2bfe9",
+            "neutral-bg": "#F8F6FB",
+            "tertiary-fixed": "#f0e2af",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#d3bbff",
+            "outline-variant": "#cbc4ce",
+            "border": "#E8E1F0",
+            "primary-fixed": "#eddcff",
+            "primary": "#251838",
+            "inverse-on-surface": "#f5eff3",
+            "surface-container-high": "#ece7ea",
+            "on-primary-fixed": "#221535",
+            "tertiary": "#685e36",
+            "border-focus": "#9D74DE",
+            "surface-bright": "#fef8fb",
+            "primary-hover": "#1A0F2B",
+            "accent": "#794ACF",
+            "gold": "#C89B58",
+            "inverse-surface": "#323032",
+            "surface": "#FFFFFF",
+            "outline": "#7a757e",
+            "tertiary-container": "#b7ab7c",
+            "on-secondary-fixed-variant": "#5823ad",
+            "on-background": "#1d1b1e",
+            "secondary-fixed": "#ebddff",
+            "gold-light": "#FDF8F0",
+            "text-muted": "#8A7D9B",
+            "surface-variant": "#e6e1e4",
+            "secondary-container": "#a576fd",
+            "accent-light": "#F0EBF7",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#49454d",
+            "surface-container-highest": "#e6e1e4",
+            "surface-tint": "#67587c"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "36px",
+            "margin": "24px",
+            "gutter": "16px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-2xl": "48px",
+            "space-sm": "8px",
+            "space-3xl": "72px",
+            "space-xs": "4px"
+          },
+          "fontFamily": {
+            "body-md": ["'Plus Jakarta Sans', sans-serif"],
+            "headline-lg": ["'Playfair Display', Georgia, serif"],
+            "headline-display": ["'Playfair Display', Georgia, serif"],
+            "headline-md": ["'Playfair Display', Georgia, serif"],
+            "body-sm": ["'Plus Jakarta Sans', sans-serif"],
+            "label-sm": ["'Plus Jakarta Sans', sans-serif"],
+            "body-lg": ["'Plus Jakarta Sans', sans-serif"],
+            "label-md": ["'Plus Jakarta Sans', sans-serif"],
+            "headline-sm": ["'Plus Jakarta Sans', sans-serif"],
+            "script": ["'Alex Brush', cursive"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-display": ["52px", { "lineHeight": "1.15", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-neutral-bg text-text-primary antialiased selection:bg-accent-light selection:text-primary">
+<!-- ==================== HEADER (Checkout Minimal Shell) ==================== -->
+<header class="sticky top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-sm border-b border-border">
+<div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20">
+<!-- Brand & Return Action -->
+<div class="flex items-center space-x-6">
+<a class="flex items-center space-x-2 text-text-secondary hover:text-accent transition-colors duration-200 group" href="#return">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="font-label-sm text-label-sm tracking-normal">Return to Presentation Box</span>
+</a>
+<div class="h-5 w-px bg-border hidden sm:block"></div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-gold text-[22px]">diamond</span>
+<span class="font-headline-md text-headline-md tracking-tight text-primary font-bold">PresentPerfect</span>
+</div>
+</div>
+<!-- Stepper / Status Indicator -->
+<nav aria-label="Checkout Progress" class="hidden xl:flex items-center space-x-4">
+<!-- Step 1 -->
+<div class="flex items-center space-x-2 text-text-muted">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-accent-light text-accent text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm">1. Selection Box</span>
+</div>
+<div class="w-8 h-px bg-border"></div>
+<!-- Step 2 -->
+<div class="flex items-center space-x-2 text-text-muted">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-accent-light text-accent text-[12px] font-bold">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</span>
+<span class="font-label-sm text-label-sm">2. Calligraphy Dedication</span>
+</div>
+<div class="w-8 h-px bg-border"></div>
+<!-- Step 3 (Active) -->
+<div class="flex items-center space-x-2 text-accent font-semibold">
+<span class="flex items-center justify-center w-6 h-6 rounded-full bg-accent text-on-primary text-[12px] font-bold shadow-sm">
+            3
+          </span>
+<span class="font-label-sm text-label-sm text-primary">Coordinates &amp; Dispatch</span>
+</div>
+</nav>
+<!-- Trust & Concierge Contact -->
+<div class="flex items-center space-x-4">
+<div class="hidden lg:flex items-center space-x-2 text-right">
+<span class="material-symbols-outlined text-gold text-[18px]">verified_user</span>
+<div>
+<div class="font-label-sm text-label-sm text-text-primary leading-tight flex items-center gap-1">
+<span>256-Bit Vault Security</span>
+</div>
+<a class="text-[11px] text-text-secondary hover:text-accent transition-colors" href="tel:18004928285">+1 (800) 492-VAULT</a>
+</div>
+</div>
+<div class="flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle border border-border text-primary">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ==================== MAIN CONTENT CANVAS ==================== -->
+<main class="max-w-7xl mx-auto px-6 md:px-12 py-10">
+<!-- Top Headline Banner -->
+<div class="mb-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-sm font-label-sm bg-accent-light text-accent">
+          Stage III Finalization
+        </span>
+<span class="text-text-muted text-[13px]">•</span>
+<span class="font-label-sm text-label-sm text-text-secondary">Climate Courier Transit</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Recipient Coordinates, Delivery &amp; Secure Dispatch</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Conclude the sanctuary dispatch protocol for your hand-curated consignment.</p>
+</div>
+<!-- Editorial Two-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- ==================== LEFT COLUMN: DISPATCH PARTICULARS ==================== -->
+<div class="lg:col-span-7 space-y-10">
+<!-- ================= SECTION 1: RECIPIENT COORDINATES ================= -->
+<section class="bg-surface rounded-2xl border border-border p-8 shadow-sm transition-all duration-300">
+<div class="flex items-center justify-between pb-6 border-b border-border">
+<div>
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-primary">I. Recipient Coordinates</span>
+<span class="text-xs bg-gold-light text-gold px-2.5 py-0.5 rounded-full font-label-sm border border-gold/30">White-Glove Protocol</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Where our climate-stabilized courier will present the consignment.</p>
+</div>
+<span class="material-symbols-outlined text-text-muted">pin_drop</span>
+</div>
+<!-- Delivery Mode Switcher -->
+<div class="mt-6 p-1.5 bg-surface-subtle rounded-full border border-border flex items-center max-w-md">
+<button class="flex-1 py-2 px-4 rounded-full text-center text-label-sm font-label-sm bg-primary text-on-primary shadow-sm transition-all duration-200" type="button">
+              Gift to Recipient (Discreet)
+            </button>
+<button class="flex-1 py-2 px-4 rounded-full text-center text-label-sm font-label-sm text-text-secondary hover:text-primary transition-all duration-200" type="button">
+              Deliver to Myself
+            </button>
+</div>
+<!-- Form Fields Grid -->
+<div class="mt-8 space-y-5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Recipient Full Name *</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" placeholder="e.g. Lady Aurelia Vance" type="text" value="Lady Aurelia Vance"/>
+<span class="material-symbols-outlined absolute right-3.5 top-3.5 text-text-muted text-[18px]">person</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Recipient Telephone *</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" placeholder="For discreet arrival verification" type="tel" value="+1 (415) 890-4211"/>
+<span class="material-symbols-outlined absolute right-3.5 top-3.5 text-text-muted text-[18px]">phone</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Primary Street Address *</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" placeholder="Estate name, street address" type="text" value="742 Evergreen Terrace, Penthouse Suite"/>
+<span class="material-symbols-outlined absolute right-3.5 top-3.5 text-text-muted text-[18px]">apartment</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Suite / Residence (Opt.)</label>
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" placeholder="Suite, floor, villa" type="text" value="Tower Residence A"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">City *</label>
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" type="text" value="San Francisco"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">State *</label>
+<input class="w-full px-3 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200 text-center font-medium" type="text" value="CA"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Zip *</label>
+<input class="w-full px-3 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200 text-center font-medium" type="text" value="94108"/>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Country / Sovereignty</label>
+<div class="relative">
+<select class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none appearance-none transition-all duration-200">
+<option selected="">United States (Domestic White-Glove Corridor)</option>
+<option>United Kingdom (Maison London Vault Courier)</option>
+<option>France (Parisian Atelier Direct Dispatch)</option>
+<option>Japan (Tokyo Climate Vault Line)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3.5 top-3.5 text-text-muted text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Discreet Presentation Guarantee Box -->
+<div class="pt-2">
+<label class="flex items-start gap-3 p-4 rounded-xl bg-accent-light/50 border border-border cursor-pointer hover:bg-accent-light/80 transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded text-accent border-border focus:ring-accent" type="checkbox"/>
+<div>
+<span class="font-label-md text-label-md text-text-primary block font-semibold">Deliver discreetly without pricing invoice enclosed</span>
+<span class="font-body-sm text-body-sm text-text-secondary block mt-0.5">Complimentary Maison Standard: All documentation is delivered electronically to the patron only. The gift arrives with zero commercial marks.</span>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- ================= SECTION 2: SCHEDULED ARRIVAL & CELEBRATION ================= -->
+<section class="bg-surface rounded-2xl border border-border p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 border-b border-border">
+<div>
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-primary">II. Scheduled Arrival Date &amp; Celebration Timing</span>
+<span class="text-xs bg-accent-light text-accent px-2.5 py-0.5 rounded-full font-label-sm">Climate Guaranteed</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Calibrated handover timing to harmonize precisely with the milestone moment.</p>
+</div>
+<span class="material-symbols-outlined text-text-muted">schedule</span>
+</div>
+<!-- Interactive Date Picker Container -->
+<div class="mt-6 p-4 rounded-xl border border-gold/40 bg-gold-light/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold">
+<span class="material-symbols-outlined text-[26px]">calendar_today</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-gold font-bold">Selected Target Date</span>
+<span class="text-[11px] bg-accent text-on-primary px-2 py-0.5 rounded-full font-label-sm">Milestone Birthday</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Saturday, November 15, 2025</div>
+</div>
+</div>
+<button class="px-4 py-2 rounded-full border border-border bg-surface text-text-primary font-label-sm text-label-sm hover:border-gold hover:text-gold transition-colors flex items-center gap-1.5 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">edit_calendar</span>
+<span>Modify Date</span>
+</button>
+</div>
+<!-- Curated Delivery Windows -->
+<div class="mt-6 space-y-3">
+<label class="block font-label-sm text-label-sm text-text-secondary mb-2">Select Dedicated Dispatch Window:</label>
+<!-- Option 1: Selected -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-accent bg-accent-light/30 cursor-pointer transition-all">
+<div class="flex items-center gap-3.5">
+<div class="w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-accent"></div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary font-bold">Milestone Morning Delivery</span>
+<span class="text-[11px] bg-gold/20 text-gold px-2 py-0.2 rounded-full font-label-sm font-semibold">Priority Reserve</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Guaranteed arrival between 8:30 AM – 10:30 AM in temperature-monitored velvet casket.</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-bold text-primary">+$9.99</span>
+<span class="block text-[11px] text-text-muted">Overnight Express</span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="flex items-center justify-between p-4 rounded-xl border border-border bg-surface hover:bg-neutral-bg cursor-pointer transition-all">
+<div class="flex items-center gap-3.5">
+<div class="w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center">
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary font-semibold">Evening Soirée Arrival</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Guaranteed 5:00 PM – 7:00 PM presentation just prior to evening celebrations.</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-semibold text-text-primary">+$9.99</span>
+<span class="block text-[11px] text-text-muted">Twilight Direct</span>
+</div>
+</label>
+<!-- Option 3 -->
+<label class="flex items-center justify-between p-4 rounded-xl border border-border bg-surface hover:bg-neutral-bg cursor-pointer transition-all">
+<div class="flex items-center gap-3.5">
+<div class="w-5 h-5 rounded-full border border-outline-variant flex items-center justify-center">
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-text-primary font-semibold">White-Glove Hand Courier (Attendant Signature)</span>
+<span class="text-[11px] bg-secondary-fixed text-primary px-2 py-0.2 rounded-full font-label-sm">Signature Protocol</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">Direct hand-off with formal congratulations and satin presentation tray.</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md font-semibold text-text-primary">Complimentary</span>
+<span class="block text-[11px] text-success">Maison Courtesy</span>
+</div>
+</label>
+</div>
+<!-- Courier Special Instructions -->
+<div class="mt-6">
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Courier Concierge Instructions</label>
+<div class="relative">
+<textarea class="w-full px-4 py-3 rounded-xl border border-border bg-neutral-bg/60 text-text-primary font-body-md text-body-md focus:bg-surface focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200 resize-none" rows="2">Leave with doorman in temperature-controlled cloakroom if Lady Aurelia is momentarily unavailable during the morning gallery opening.</textarea>
+</div>
+<span class="block font-body-sm text-body-sm text-text-muted mt-1.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+              Our courier will announce themselves solely as a bespoke delivery from the Atelier without disclosing value.
+            </span>
+</div>
+</section>
+<!-- ================= SECTION 3: CALLIGRAPHY DEDICATION ================= -->
+<section class="bg-surface rounded-2xl border border-border p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 border-b border-border">
+<div>
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-primary">III. Archival Calligraphy Dedication</span>
+<span class="text-xs bg-gold-light text-gold px-2.5 py-0.5 rounded-full font-label-sm border border-gold/30">Master Scribe Verified</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Inspected parchment card nestled within your presentation casket.</p>
+</div>
+<span class="material-symbols-outlined text-text-muted">history_edu</span>
+</div>
+<!-- Deckle-edge Parchment Card Preview -->
+<div class="mt-6 relative bg-[#FCFBF8] rounded-xl border border-[#E8DFC9] p-7 md:p-8 shadow-inner overflow-hidden">
+<!-- Decorative Gold Edge Line -->
+<div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<!-- Embossed Seal -->
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#996515] flex items-center justify-center text-on-primary shadow-md border border-white/40 ring-2 ring-gold/20">
+<span class="font-headline-md text-[14px] font-bold tracking-tighter italic">PP</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[#7C6A48] font-bold block">Hand-Inscribed Dedication</span>
+<span class="text-[11px] text-text-muted block">Amalfi 320gsm Deckle-Edge Cotton Card</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gold/60 text-[24px]">workspace_premium</span>
+</div>
+<!-- Inscription Script -->
+<blockquote class="my-5 pl-2 pr-6">
+<p class="font-script text-[26px] md:text-[30px] leading-relaxed text-[#2C1F3F] antialiased select-none">
+                “Dearest Aurelia, May this milestone year bring you the quiet joy, radiant wonder, and beauty you so effortlessly give to the world. With everlasting admiration and love, Julian”
+              </p>
+</blockquote>
+<div class="pt-4 mt-4 border-t border-[#EFE8D6] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px] text-[#7C6A48]">
+<div class="flex items-center gap-3 flex-wrap">
+<span class="flex items-center gap-1 font-body-sm text-body-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Iron-Gall Black Ink
+                </span>
+<span class="flex items-center gap-1 font-body-sm text-body-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Gold-Dusted Edge
+                </span>
+<span class="flex items-center gap-1 font-body-sm text-body-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Chancery Cursive Script
+                </span>
+</div>
+<button class="text-accent hover:text-accent-hover font-semibold underline underline-offset-4 font-label-sm text-label-sm self-start sm:self-auto transition-colors" type="button">
+                Edit Inscription or Font Style
+              </button>
+</div>
+</div>
+</section>
+<!-- ================= SECTION 4: PAYMENT METHOD ================= -->
+<section class="bg-surface rounded-2xl border border-border p-8 shadow-sm">
+<div class="flex items-center justify-between pb-6 border-b border-border">
+<div>
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm text-primary">IV. Secure Settlement &amp; Authorization</span>
+<span class="text-xs bg-success/10 text-success px-2.5 py-0.5 rounded-full font-label-sm">Vault Encrypted</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Discreet billing processed under private boutique settlement.</p>
+</div>
+<span class="material-symbols-outlined text-text-muted">credit_card</span>
+</div>
+<!-- Payment Tabs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
+<!-- Active Card Tab -->
+<button class="p-4 rounded-xl border-2 border-accent bg-accent-light/30 flex flex-col items-start text-left relative transition-all" type="button">
+<div class="flex items-center justify-between w-full mb-2">
+<span class="font-label-md text-label-md font-bold text-primary">Credit Card</span>
+<span class="material-symbols-outlined text-accent text-[18px]">check_circle</span>
+</div>
+<div class="flex items-center gap-1.5 mt-auto">
+<span class="text-[10px] font-bold bg-primary text-on-primary px-1.5 py-0.5 rounded tracking-wider">AMEX</span>
+<span class="text-[10px] font-bold bg-[#1A1F71] text-on-primary px-1.5 py-0.5 rounded tracking-wider">VISA</span>
+<span class="text-[10px] font-bold bg-[#EB001B] text-on-primary px-1.5 py-0.5 rounded tracking-wider">MC</span>
+</div>
+</button>
+<!-- Apple Pay -->
+<button class="p-4 rounded-xl border border-border bg-surface hover:bg-neutral-bg flex flex-col items-start text-left transition-all" type="button">
+<div class="flex items-center justify-between w-full mb-2">
+<span class="font-label-md text-label-md font-semibold text-text-primary">Apple Pay</span>
+<span class="material-symbols-outlined text-text-muted text-[18px]">contactless</span>
+</div>
+<span class="text-[11px] text-text-secondary mt-auto">Instant TouchID settlement</span>
+</button>
+<!-- Bespoke Wire / Concierge Invoice -->
+<button class="p-4 rounded-xl border border-border bg-surface hover:bg-neutral-bg flex flex-col items-start text-left transition-all" type="button">
+<div class="flex items-center justify-between w-full mb-2">
+<span class="font-label-md text-label-md font-semibold text-text-primary">Private Client Wire</span>
+<span class="material-symbols-outlined text-gold text-[18px]">account_balance</span>
+</div>
+<span class="text-[11px] text-text-secondary mt-auto">Bespoke Concierge Invoice</span>
+</button>
+</div>
+<!-- Card Details Input Container -->
+<div class="mt-6 p-6 rounded-xl bg-neutral-bg/60 border border-border space-y-5">
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Name on Card *</label>
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-surface text-text-primary font-body-md text-body-md focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" type="text" value="Julian Montgomery"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Card Number *</label>
+<div class="relative">
+<input class="w-full px-4 py-3 pl-12 rounded-xl border border-border bg-surface text-text-primary font-body-md text-body-md tracking-wider focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" type="text" value="•••• •••• •••• 8912"/>
+<span class="absolute left-3.5 top-3.5 font-bold text-xs bg-primary text-on-primary px-1.5 py-0.5 rounded tracking-tighter">AMEX</span>
+<span class="material-symbols-outlined absolute right-3.5 top-3.5 text-success text-[18px]">lock</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Expiry Date *</label>
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-surface text-text-primary font-body-md text-body-md text-center focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" type="text" value="09 / 28"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-text-primary mb-2">Security Code (CVC) *</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl border border-border bg-surface text-text-primary font-body-md text-body-md text-center tracking-widest focus:border-border-focus focus:ring-2 focus:ring-accent/20 outline-none transition-all duration-200" type="password" value="•••"/>
+<span class="material-symbols-outlined absolute right-3 top-3.5 text-text-muted text-[18px]">help_outline</span>
+</div>
+</div>
+</div>
+<!-- Billing Address Preference -->
+<div class="pt-2 border-t border-border">
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="w-4 h-4 rounded text-accent border-border focus:ring-accent" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-text-secondary">
+                  Billing address matches recipient destination (<span class="font-medium text-text-primary">Default: No — Send invoice to patron Julian Montgomery</span>)
+                </span>
+</label>
+</div>
+</div>
+</section>
+</div>
+<!-- ==================== RIGHT COLUMN: STICKY CONSIGNMENT REVIEW ==================== -->
+<aside class="lg:col-span-5 sticky top-28 space-y-6">
+<!-- Manifest Card -->
+<div class="bg-surface rounded-2xl border border-border p-7 shadow-sm">
+<!-- Card Header -->
+<div class="flex items-center justify-between pb-5 border-b border-border">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-gold font-bold block">PresentPerfect Atelier</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Consignment Manifest</h2>
+</div>
+<span class="bg-accent-light text-accent text-label-sm font-semibold px-2.5 py-1 rounded-full">3 Treasures</span>
+</div>
+<!-- Items List -->
+<div class="py-5 space-y-5 border-b border-border">
+<!-- Item 1 -->
+<div class="flex items-start gap-4">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden border border-border flex-shrink-0 bg-surface-subtle">
+<img class="w-full h-full object-cover" data-alt="A refined luxury artisanal wooden tea casket wrapped in deep imperial amethyst raw silk with hand-turned brass hardware resting on a light lavender marble table in soft diffused daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB901I8iyg8NfqfMRjVVDeTfYD0gp7Ks-6DrzzCzTn04WlvNjWdT08OefmbmyZQ-gqTEZuXjEwWz4uBrrRbTQ7axIxaQAOdE1eAbGW7bxthzl5_mOARU8gHMzONybKm-GWBgt5FzNZFyTOQLofzBMwbYIrYXa0PU-58Rcv6QazaPQBiqtBGFhk9E1rYH2l8t1qysoKVvy33gd8TBWyXTb77X1zZgeZUH6KlB9da9Dtc9FjZZ-t3V8udp9S-UCI45hD4d9atGZ_JaeE"/>
+<span class="absolute top-1 left-1 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">1</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-md text-label-md text-text-primary font-semibold truncate">The Imperial Amethyst Tea &amp; Silk Chest</h3>
+<p class="font-body-sm text-body-sm text-text-muted">Kyoto Silk Atelier • Reserve Harvest</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="text-[11px] text-accent font-medium">Bespoke Box Inclusion</span>
+</div>
+</div>
+<div class="font-label-md text-label-md font-bold text-primary">$245.00</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start gap-4">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden border border-border flex-shrink-0 bg-surface-subtle">
+<img class="w-full h-full object-cover" data-alt="Handcrafted luxury deckle-edge cotton monogram stationery resting inside a polished dark plum velvet box with gold foil lettering in soft elegant ambient gallery lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvmyyiFCdns-X5DQnqy122wJ_Z4APnDK5vbFTiyeW4VQbWne8Ovy8rZ14g_RgJlLFcyy6y3zZj9ZYx2ApUxqbTodeZa8qr6X8EI9EYNA8VR1F1_LfPbiCfVS6znE6HBfqXURC1uGD6uuR26ZacuTc9YQc9LvCMJKf_boHP5w9z3NVVriGJfPfa9tlN3ZRgRPPTmdZ5KKygKHOaI39dZrlus9G8X2EgD25diu8S2L-_M4O54CAEzwOQHa_QH2U6bpy3QOBapV4XN_s"/>
+<span class="absolute top-1 left-1 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">1</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-md text-label-md text-text-primary font-semibold truncate">Calligraphy Monogram Stationery Vault</h3>
+<p class="font-body-sm text-body-sm text-text-muted">Amalfi Papermill • 320gsm Cotton</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="text-[11px] text-gold font-medium">Gold Leaf Crest</span>
+</div>
+</div>
+<div class="font-label-md text-label-md font-bold text-primary">$160.00</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-start gap-4">
+<div class="relative w-16 h-16 rounded-xl overflow-hidden border border-border flex-shrink-0 bg-surface-subtle">
+<img class="w-full h-full object-cover" data-alt="An exquisite artisanal chocolate bonbon presentation nestled in a luxury amethyst silk tray dusted with delicate edible 24k gold leaf flakes under cinematic soft lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa4NJxkPYpte4ZGU4odcUazXUHRQuuMmPhRM0gXIdZqPZA7r0Sp5d7SNA8Ym4TjVudvXZTWaPKZLkAZDOMbDFOgXwiTuB55nDD8OCIYHqbLUaznM-Nvxewadl3RdjR-Uz07USSDf3EmHX8uEChLZVcKC95-1wu9rdVM0rsCg2N4fmPW64CMogeckGnxvjpkyprk3BpNtVx4f3u3fMq_T-APy_4ZzQMGwuNHtCZDHVerdUDJUID0BW8PiQBzQPwXY_V7Y_giH2WR1Y"/>
+<span class="absolute top-1 left-1 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">1</span>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-label-md text-label-md text-text-primary font-semibold truncate">Chocolatier Grand Reserve Truffles</h3>
+<p class="font-body-sm text-body-sm text-text-muted">Parisian Chocolatier • 16-Piece Tier</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="text-[11px] text-success font-medium">Climate-Controlled Packing</span>
+</div>
+</div>
+<div class="font-label-md text-label-md font-bold text-primary">$195.00</div>
+</div>
+</div>
+<!-- Bespoke Packaging Complimentary Inclusions -->
+<div class="py-4 border-b border-border bg-surface-subtle/50 -mx-7 px-7 my-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-bold block mb-3">Maison Presentation Standard:</span>
+<div class="space-y-2 text-[13px]">
+<div class="flex items-center justify-between text-text-secondary">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent text-[16px]">redeem</span>
+                  Lavender Silk Keepsake Box (1800gsm)
+                </span>
+<span class="text-accent font-semibold">Included</span>
+</div>
+<div class="flex items-center justify-between text-text-secondary">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gold text-[16px]">verified</span>
+                  Hand-Poured Gold Wax Seal (PP)
+                </span>
+<span class="text-accent font-semibold">Included</span>
+</div>
+<div class="flex items-center justify-between text-text-secondary">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent text-[16px]">draw</span>
+                  Archival Calligraphy Inscription
+                </span>
+<span class="text-accent font-semibold">Included</span>
+</div>
+</div>
+</div>
+<!-- Financial Settlement Breakdown -->
+<div class="pt-5 space-y-3">
+<div class="flex justify-between font-body-md text-body-md text-text-secondary">
+<span>Curated Treasures Subtotal</span>
+<span class="font-medium text-text-primary">$600.00</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-text-secondary">
+<span class="flex items-center gap-1.5">
+                Bespoke Keepsake Packaging
+                <span class="material-symbols-outlined text-text-muted text-[14px]">info</span>
+</span>
+<span class="text-success font-medium">Complimentary</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-text-secondary">
+<span>Archival Calligraphy Inscription</span>
+<span class="text-success font-medium">Complimentary</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-text-secondary">
+<span class="flex items-center gap-1">
+                Climate-Guaranteed Morning Courier
+              </span>
+<span class="font-medium text-text-primary">$9.99</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-text-secondary">
+<span>Insured Transit &amp; Luxury Duty</span>
+<span class="text-text-muted font-medium">Maison Covered</span>
+</div>
+<div class="pt-4 border-t border-border flex justify-between items-baseline">
+<div>
+<span class="font-headline-sm text-headline-sm text-primary block">Total Consignment</span>
+<span class="font-body-sm text-body-sm text-text-muted">Includes all white-glove presentation &amp; taxes</span>
+</div>
+<div class="text-right">
+<span class="font-headline-lg text-headline-lg text-primary font-bold">$609.99</span>
+<span class="block text-[11px] text-text-muted uppercase tracking-wider font-semibold">USD Settlement</span>
+</div>
+</div>
+</div>
+<!-- Primary Authorize Dispatch CTA -->
+<div class="mt-7">
+<button class="w-full py-4 px-6 rounded-full bg-primary hover:bg-primary-hover active:scale-95 text-on-primary font-label-md text-label-md font-bold tracking-wide shadow-md transition-all duration-300 flex items-center justify-center gap-3 group" type="button">
+<span>Authorize Consignment &amp; Dispatch — $609.99</span>
+<span class="material-symbols-outlined text-gold group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-text-muted mt-3">
+              By authorizing, you confirm the inscription text and delivery destination.
+            </p>
+</div>
+</div>
+<!-- Security & Guarantee Badges Card -->
+<div class="bg-surface-subtle/80 rounded-2xl border border-border p-6 space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold text-[20px]">shield</span>
+<span class="font-label-md text-label-md text-text-primary font-bold">The Maison White-Glove Guarantee</span>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-accent text-[18px] mt-0.5">lock</span>
+<div>
+<span class="font-label-sm text-label-sm text-text-primary font-semibold block">256-Bit Vault</span>
+<span class="text-[11px] text-text-muted block">Direct bank encryption</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-accent text-[18px] mt-0.5">thermostat</span>
+<div>
+<span class="font-label-sm text-label-sm text-text-primary font-semibold block">Climate Controlled</span>
+<span class="text-[11px] text-text-muted block">Continuous 65°F transit</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-accent text-[18px] mt-0.5">visibility_off</span>
+<div>
+<span class="font-label-sm text-label-sm text-text-primary font-semibold block">Discreet Unboxing</span>
+<span class="text-[11px] text-text-muted block">Zero commercial pricing</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-accent text-[18px] mt-0.5">handshake</span>
+<div>
+<span class="font-label-sm text-label-sm text-text-primary font-semibold block">100% Satisfaction</span>
+<span class="text-[11px] text-text-muted block">Courier replacement cover</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- ==================== EDITORIAL LUXURY FOOTER ==================== -->
+<footer class="bg-primary text-text-inverse border-t border-border/20 mt-20">
+<div class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col gap-12">
+<!-- Top Row: Brand & Concierge Prompt -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-10 border-b border-white/10">
+<div>
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-gold text-[26px]">diamond</span>
+<span class="font-headline-lg text-headline-lg text-surface tracking-tight font-bold">PresentPerfect</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-muted mt-2 max-w-md">
+            The private atelier for hand-curated milestone treasures, calligraphy inscriptions, and climate-controlled white-glove delivery.
+          </p>
+</div>
+<div class="flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl p-4">
+<div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-text-inverse block font-semibold">Dedicated Dispatch Concierge</span>
+<span class="text-[12px] text-text-muted block">Direct line: +1 (800) 492-VAULT • concierge@presentperfect.com</span>
+</div>
+</div>
+</div>
+<!-- Links Row -->
+<div class="flex flex-wrap items-center justify-between gap-6 font-body-sm text-body-sm text-text-muted">
+<div class="flex flex-wrap items-center gap-8">
+<a class="hover:text-gold transition-colors duration-200" href="#vault">Boutique Vault</a>
+<a class="hover:text-gold transition-colors duration-200" href="#concierge">Concierge Service</a>
+<a class="hover:text-gold transition-colors duration-200" href="#atelier">Atelier Customization</a>
+<a class="hover:text-gold transition-colors duration-200" href="#corporate">Corporate Gifting</a>
+<a class="hover:text-gold transition-colors duration-200" href="#shipping">Shipping &amp; Returns</a>
+<a class="hover:text-gold transition-colors duration-200" href="#ethics">Maison Ethics</a>
+<a class="hover:text-gold transition-colors duration-200" href="#privacy">Privacy Policy</a>
+<a class="hover:text-gold transition-colors duration-200" href="#terms">Terms of Service</a>
+</div>
+</div>
+<!-- Bottom Copyright & Hallmark -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/5 text-[12px] text-text-muted">
+<p>© 2025 PresentPerfect Atelier. All rights reserved. Handcrafted luxury gifting.</p>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 text-gold/80">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            256-Bit SSL Encrypted Session
+          </span>
+<span>•</span>
+<span>Amethyst &amp; Silk Archive Protocol</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

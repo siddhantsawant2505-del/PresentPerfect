@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PresentPerfect — Presentation Box &amp; Calligraphy Review Cart</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Alex+Brush&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#f0e2af",
+            "background": "#fef8fb",
+            "text-primary": "#251838",
+            "text-muted": "#8A7D9B",
+            "on-error": "#ffffff",
+            "surface-container-high": "#ece7ea",
+            "on-primary": "#ffffff",
+            "inverse-primary": "#d2bfe9",
+            "inverse-surface": "#323032",
+            "tertiary-fixed-dim": "#d3c695",
+            "secondary-container": "#a576fd",
+            "on-tertiary-fixed": "#211b00",
+            "tertiary": "#685e36",
+            "success": "#2E7D58",
+            "surface-container-low": "#f8f2f5",
+            "surface": "#FFFFFF",
+            "secondary": "#7040c6",
+            "primary-hover": "#1A0F2B",
+            "surface-container": "#f2ecf0",
+            "on-secondary-fixed-variant": "#5823ad",
+            "secondary-fixed": "#ebddff",
+            "on-surface": "#1d1b1e",
+            "on-secondary-container": "#37007c",
+            "text-secondary": "#5C4F6E",
+            "surface-subtle": "#F4F0F9",
+            "border-focus": "#9D74DE",
+            "tertiary-container": "#b7ab7c",
+            "accent-hover": "#6332BE",
+            "secondary-fixed-dim": "#d3bbff",
+            "primary-fixed-dim": "#d2bfe9",
+            "on-tertiary-fixed-variant": "#4f4721",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#250059",
+            "gold-light": "#FDF8F0",
+            "gold": "#C89B58",
+            "surface-tint": "#67587c",
+            "accent-light": "#F0EBF7",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e6e1e4",
+            "inverse-on-surface": "#f5eff3",
+            "surface-variant": "#e6e1e4",
+            "on-primary-fixed": "#221535",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#ded8dc",
+            "on-background": "#1d1b1e",
+            "on-surface-variant": "#49454d",
+            "on-primary-container": "#907fa6",
+            "on-tertiary-container": "#473f1a",
+            "on-primary-fixed-variant": "#4f4063",
+            "primary-fixed": "#eddcff",
+            "primary-container": "#251838",
+            "border": "#E8E1F0",
+            "on-secondary": "#ffffff",
+            "neutral-bg": "#F8F6FB",
+            "outline-variant": "#cbc4ce",
+            "text-inverse": "#FFFFFF",
+            "error": "#C24141",
+            "error-container": "#ffdad6",
+            "accent": "#794ACF",
+            "surface-bright": "#fef8fb",
+            "outline": "#7a757e",
+            "primary": "#251838"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-3xl": "72px",
+            "space-xl": "36px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "gutter": "16px",
+            "margin": "24px",
+            "space-2xl": "48px"
+          },
+          "fontFamily": {
+            "body-sm": ["'Plus Jakarta Sans', sans-serif"],
+            "label-sm": ["'Plus Jakarta Sans', sans-serif"],
+            "headline-md": ["'Playfair Display', Georgia, serif"],
+            "label-md": ["'Plus Jakarta Sans', sans-serif"],
+            "headline-sm": ["'Plus Jakarta Sans', sans-serif"],
+            "headline-display": ["'Playfair Display', Georgia, serif"],
+            "body-lg": ["'Plus Jakarta Sans', sans-serif"],
+            "headline-lg": ["'Playfair Display', Georgia, serif"],
+            "body-md": ["'Plus Jakarta Sans', sans-serif"],
+            "calligraphy": ["'Alex Brush', cursive"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+            "headline-sm": ["18px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-display": ["52px", {"lineHeight": "1.15", "letterSpacing": "-0.025em", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "headline-lg": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Deckle paper effect */
+    .deckle-card {
+      background-color: #fdfbf7;
+      box-shadow: 0 15px 35px -5px rgba(37, 24, 56, 0.08), 0 0 0 1px rgba(200, 155, 88, 0.2);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.04));
+      position: relative;
+    }
+    .deckle-edge {
+      background: radial-gradient(circle at 100% 50%, transparent 6px, #fdfbf7 7px);
+    }
+    /* Wax seal styling */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #ecd09e 0%, #C89B58 45%, #926927 90%);
+      box-shadow: 2px 5px 12px rgba(146, 105, 39, 0.45), inset 1px 1px 2px rgba(255, 255, 255, 0.6);
+    }
+    /* Silk sheen custom */
+    .silk-sheen {
+      background: linear-gradient(135deg, rgba(240, 235, 247, 0.9) 0%, rgba(254, 248, 251, 0.95) 50%, rgba(235, 221, 255, 0.6) 100%);
+    }
+    /* Custom delicate scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8f6fb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d2bfe9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #794ACF;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body-md antialiased min-h-screen relative overflow-x-hidden selection:bg-accent-light selection:text-primary">
+<!-- ========================================================================= -->
+<!-- BACKGROUND LAYER: PresentPerfect Atelier Architecture (Atmospheric Stage) -->
+<!-- ========================================================================= -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<!-- Top Nav Mockup Behind Glass -->
+<header class="w-full bg-surface/90 backdrop-blur-md border-b border-border shadow-sm">
+<div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20 opacity-40">
+<div class="font-headline-md text-headline-md tracking-tight text-primary font-bold">PresentPerfect</div>
+<nav class="hidden md:flex items-center gap-8">
+<span class="text-text-secondary text-label-md font-label-md">The Vault</span>
+<span class="text-accent border-b-2 border-accent pb-1 font-semibold text-label-md font-label-md">Gift Concierge</span>
+<span class="text-text-secondary text-label-md font-label-md">Bespoke Atelier</span>
+<span class="text-text-secondary text-label-md font-label-md">Maison Standards</span>
+<span class="text-text-secondary text-label-md font-label-md">Occasions</span>
+</nav>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined">search</span>
+<span class="material-symbols-outlined">favorite</span>
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+</div>
+</header>
+<!-- Atelier Studio Atmosphere (Blurred Vignette) -->
+<div class="w-full h-full max-w-7xl mx-auto px-8 pt-16 grid grid-cols-1 md:grid-cols-3 gap-8 opacity-25 filter blur-sm">
+<div class="h-96 rounded-2xl bg-gradient-to-br from-surface to-accent-light border border-border"></div>
+<div class="h-96 rounded-2xl bg-gradient-to-br from-accent-light to-surface-subtle border border-border"></div>
+<div class="h-96 rounded-2xl bg-gradient-to-br from-surface to-tertiary-fixed border border-border"></div>
+</div>
+<!-- Amethyst Deep Vignette Overlay -->
+<div class="absolute inset-0 bg-primary/40 backdrop-blur-md"></div>
+</div>
+<!-- ========================================================================= -->
+<!-- MAIN STAGE / MODAL CONTAINER                                              -->
+<!-- ========================================================================= -->
+<main class="relative z-10 min-h-screen py-8 md:py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+<!-- Modal Card Shell -->
+<div class="w-full max-w-7xl bg-surface/95 backdrop-blur-xl rounded-lg md:rounded-xl border border-border shadow-2xl overflow-hidden flex flex-col transition-all duration-300">
+<!-- ========================================================================= -->
+<!-- MODAL HEADER                                                              -->
+<!-- ========================================================================= -->
+<div class="px-6 md:px-10 py-5 border-b border-border bg-surface flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-accent-light text-accent flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-primary">Your Presentation Box</h1>
+<span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-accent-light text-accent border border-accent/20">
+                Atelier Consignment Review
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-0.5">
+              Maison Curated Consignment • 3 Treasures Enclosed
+            </p>
+</div>
+</div>
+<!-- Header Actions: Keep Shopping & Close -->
+<div class="flex items-center gap-3">
+<a class="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-full border border-border text-label-md font-label-md text-text-secondary hover:text-primary hover:border-accent/40 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Continue Exploring
+          </a>
+<button aria-label="Close cart drawer" class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-text-muted hover:text-primary hover:bg-surface-subtle transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- DUAL COLUMN WORKSPACE                                                     -->
+<!-- ========================================================================= -->
+<div class="grid grid-cols-1 lg:grid-cols-12 min-h-[720px]">
+<!-- ======================================================================= -->
+<!-- LEFT COLUMN: Curated Treasures & Packaging Architecture (7 Cols)         -->
+<!-- ======================================================================= -->
+<div class="lg:col-span-7 p-6 md:p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-border bg-neutral-bg/60 flex flex-col justify-between space-y-8 overflow-y-auto max-h-[870px]">
+<!-- SECTION 1: Curated Treasures List -->
+<div>
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent text-[20px]">inventory_2</span>
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-tight">Curated Treasures</h2>
+</div>
+<span class="text-label-sm font-label-sm text-text-muted">3 of 4 Max Capacity</span>
+</div>
+<div class="space-y-4">
+<!-- Item 1: The Imperial Amethyst Tea & Silk Chest -->
+<div class="group bg-surface rounded-xl p-4 border border-border shadow-sm hover:shadow-md hover:border-accent/30 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0 border border-border/80 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Luxurious Japanese imperial ceremonial tea tin wrapped in shimmering purple Nishijin silk cloth on clean white marble table, illuminated by soft morning window light in an editorial luxury gift studio setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvD4qi-fx9nv0ouAf1jlH8OLTt6BOoF9bxAXDhQUxS8oDukj6EpNb7yvq1xOhE7sSdwRm3b9jfeL998PloAveiWB-oJbaXf-ux1Wlcd-XMZv_m-h8vGUPD28pMPp7S7REu9PvmUbe_FGpqrxPmdStZwdbK0SkFxcZin7NGiyFN-M5yCSPv2ckaxRWeb3Rvx4neTDBz-C3qPX6nLp2zaB2b-gGmSHk_R2hicer74mQ6AeCUPBwiUA2VTXqE8RNbYBb7y3TP-F5iSAA"/>
+<span class="absolute top-1 left-1 bg-primary/80 text-[10px] text-text-inverse px-1.5 py-0.5 rounded-full backdrop-blur-sm">No. 01</span>
+</div>
+<div>
+<span class="inline-block text-[11px] font-label-sm tracking-wider uppercase text-accent bg-accent-light px-2 py-0.5 rounded-full mb-1">
+                      Kyoto Silk Atelier
+                    </span>
+<h3 class="font-headline-sm text-body-lg text-primary font-semibold">The Imperial Amethyst Tea &amp; Silk Chest</h3>
+<p class="text-body-sm font-body-sm text-text-muted">Hand-harvested Gyokuro with embroidered raw silk wrapper</p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/40">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$245.00</span>
+<div class="flex items-center gap-2">
+<div class="flex items-center border border-border rounded-full bg-surface-subtle px-2 py-1">
+<button aria-label="Decrease quantity" class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="px-2 text-label-md font-label-md text-primary">1</span>
+<button aria-label="Increase quantity" class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<button aria-label="Remove treasure" class="p-1.5 text-text-muted hover:text-error transition-colors rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Calligraphy Monogram Stationery Vault -->
+<div class="group bg-surface rounded-xl p-4 border border-border shadow-sm hover:shadow-md hover:border-accent/30 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0 border border-border/80 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Handcrafted Amalfi cotton paper stationery sheets with hand-torn deckle edges tied with delicate lilac silk ribbon alongside a bespoke fountain pen and wax seal stamp in warm soft natural editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCahUAIPJGJKp-kTsaoW-7e1aIiYqcSxa62e9S1A6xpf8octy1PHFsrgyahJwEyHZesDB458cdaC6nuhjpaZNOeGNOsN7xXuKQw-n4WheNUzeWVQhQZEmyRlflRZC8mPqwMLeKAyyo9a46uNMVNqUUBgKHj8qb7l040B5COjTHwm2MOXS0qM-wlcf-OKsaiflGveclFxrh8RfvEAjHOm55is1VGlyFEFdGSVD25WVMw6Nb9HxFiqu8y4pYuGysnL519vbeiS2inaXY"/>
+<span class="absolute top-1 left-1 bg-primary/80 text-[10px] text-text-inverse px-1.5 py-0.5 rounded-full backdrop-blur-sm">No. 02</span>
+</div>
+<div>
+<span class="inline-block text-[11px] font-label-sm tracking-wider uppercase text-accent bg-accent-light px-2 py-0.5 rounded-full mb-1">
+                      Amalfi Papermill
+                    </span>
+<h3 class="font-headline-sm text-body-lg text-primary font-semibold">Calligraphy Monogram Stationery Vault</h3>
+<p class="text-body-sm font-body-sm text-text-muted">300gsm 100% Cotton Rag deckle parchment with gilded edging</p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/40">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$160.00</span>
+<div class="flex items-center gap-2">
+<div class="flex items-center border border-border rounded-full bg-surface-subtle px-2 py-1">
+<button aria-label="Decrease quantity" class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="px-2 text-label-md font-label-md text-primary">1</span>
+<button aria-label="Increase quantity" class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<button aria-label="Remove treasure" class="p-1.5 text-text-muted hover:text-error transition-colors rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Chocolatier Grand Reserve Truffles -->
+<div class="group bg-surface rounded-xl p-4 border border-border shadow-sm hover:shadow-md hover:border-accent/30 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-subtle flex-shrink-0 border border-border/80 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Artisanal French dark chocolate truffles dusted with shimmering edible gold leaf resting in an elegant velvet-lined presentation box on polished dark marble with soft studio rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2LJDqqGesu-qdN15jfZEgiMTVmyfvlsaAz1IlOGr4pXpHotq81Q2eiafLsXXHuUgxbStiTd2CT7udB73wEQoq4OqDKzupeR4GTbip1idLuQR7ebjXIOkMgjSAjpMwpvw9UB9I1Ts-GLXGwLDKaCL2FtRgL0ZuMO0ozZAry-S6_vL1DemNgtKQGv4pIF9V4S0Tq2J8kX8Lhngi2_pLgx8xvS5GQyq3HVJ1UhfJVy7KufKTcD5eC3o_trv1eFmYLhq-18KZFjibJic"/>
+<span class="absolute top-1 left-1 bg-primary/80 text-[10px] text-text-inverse px-1.5 py-0.5 rounded-full backdrop-blur-sm">No. 03</span>
+</div>
+<div>
+<span class="inline-block text-[11px] font-label-sm tracking-wider uppercase text-accent bg-accent-light px-2 py-0.5 rounded-full mb-1">
+                      Parisian Chocolatier
+                    </span>
+<h3 class="font-headline-sm text-body-lg text-primary font-semibold">Chocolatier Grand Reserve Truffles</h3>
+<p class="text-body-sm font-body-sm text-text-muted">Single-origin Madagascar cacao with Champagne marc ganache</p>
+</div>
+</div>
+<div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/40">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">$195.00</span>
+<div class="flex items-center gap-2">
+<div class="flex items-center border border-border rounded-full bg-surface-subtle px-2 py-1">
+<button aria-label="Decrease quantity" class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">remove</span>
+</button>
+<span class="px-2 text-label-md font-label-md text-primary">1</span>
+<button aria-label="Increase quantity" class="w-6 h-6 flex items-center justify-center text-text-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+<button aria-label="Remove treasure" class="p-1.5 text-text-muted hover:text-error transition-colors rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 2: Maison Packaging Customizer -->
+<div class="bg-surface rounded-xl p-6 border border-border shadow-sm space-y-6">
+<div class="flex items-center justify-between pb-3 border-b border-border">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gold text-[22px]">workspace_premium</span>
+<h3 class="font-headline-sm text-body-lg text-primary font-bold">Maison Packaging Architecture</h3>
+</div>
+<span class="inline-flex items-center gap-1.5 text-[11px] font-label-sm uppercase tracking-wider text-tertiary bg-tertiary-fixed/40 px-2.5 py-1 rounded-full border border-gold/30">
+<span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                Complimentary Maison Standard
+              </span>
+</div>
+<!-- Keepsake Box Selector -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2.5">
+                Vessel Selection
+              </label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- Option 1: Selected Lavender Silk -->
+<div class="relative p-4 rounded-xl border-2 border-accent bg-accent-light/30 cursor-pointer transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-md text-primary font-bold">Lavender Silk Keepsake Box</span>
+<span class="material-symbols-outlined text-accent text-[18px]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-secondary mt-1">
+                        1800gsm binder board, wrapped in custom lavender raw silk, concealed magnetic closure.
+                      </p>
+</div>
+</div>
+<span class="inline-block mt-3 text-label-sm font-label-sm text-accent font-semibold">Included in Curation</span>
+</div>
+<!-- Option 2: Walnut Heirloom Chest -->
+<div class="relative p-4 rounded-xl border border-border bg-surface hover:border-accent/40 cursor-pointer transition-all flex flex-col justify-between group">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-md text-text-secondary group-hover:text-primary font-bold">Walnut Heirloom Chest</span>
+</div>
+<p class="text-body-sm font-body-sm text-text-muted mt-1">
+                        Solid American black walnut with hand-rubbed beeswax finish and brass mortise hinges.
+                      </p>
+</div>
+</div>
+<span class="inline-block mt-3 text-label-sm font-label-sm text-text-secondary font-semibold">+$35.00 Upgrade</span>
+</div>
+</div>
+</div>
+<!-- French Satin Ribbon Swatches -->
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<label class="font-label-md text-label-md text-primary">French Satin Ribbon Swatches</label>
+<span class="text-label-sm font-label-sm text-text-secondary">Selected: <strong class="text-primary font-medium">Amethyst Velvet (38mm)</strong></span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Ribbon 1 (Selected) -->
+<button class="group relative flex flex-col items-center focus:outline-none" type="button">
+<div class="w-10 h-10 rounded-full bg-[#522986] ring-2 ring-offset-2 ring-accent shadow-md flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]">check</span>
+</div>
+<span class="text-[11px] font-label-sm text-primary mt-1">Amethyst</span>
+</button>
+<!-- Ribbon 2 -->
+<button class="group relative flex flex-col items-center focus:outline-none" type="button">
+<div class="w-10 h-10 rounded-full bg-[#E5D7B7] hover:scale-105 transition-transform border border-border shadow-sm"></div>
+<span class="text-[11px] font-label-sm text-text-muted group-hover:text-primary mt-1">Champagne</span>
+</button>
+<!-- Ribbon 3 -->
+<button class="group relative flex flex-col items-center focus:outline-none" type="button">
+<div class="w-10 h-10 rounded-full bg-[#E8C2CA] hover:scale-105 transition-transform border border-border shadow-sm"></div>
+<span class="text-[11px] font-label-sm text-text-muted group-hover:text-primary mt-1">Petal Rose</span>
+</button>
+<!-- Ribbon 4 -->
+<button class="group relative flex flex-col items-center focus:outline-none" type="button">
+<div class="w-10 h-10 rounded-full bg-[#1C1A24] hover:scale-105 transition-transform border border-border shadow-sm"></div>
+<span class="text-[11px] font-label-sm text-text-muted group-hover:text-primary mt-1">Noir Midnight</span>
+</button>
+</div>
+</div>
+<!-- Monogram Wax Seal Stamp Selection -->
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<label class="font-label-md text-label-md text-primary">Maison Wax Seal Emblem (Burnished Warm Gold)</label>
+<span class="text-label-sm font-label-sm text-gold">24k Metallic Powder Hand-Poured</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="p-3 rounded-lg border-2 border-gold bg-gold-light/40 flex flex-col items-center text-center cursor-pointer">
+<span class="wax-seal w-7 h-7 rounded-full text-white text-[12px] font-bold flex items-center justify-center mb-1">PP</span>
+<span class="text-label-sm font-label-sm text-primary font-bold">Initials 'PP'</span>
+<span class="text-[10px] text-gold font-medium">Selected</span>
+</div>
+<div class="p-3 rounded-lg border border-border bg-surface hover:border-gold/50 flex flex-col items-center text-center cursor-pointer transition-colors group">
+<span class="w-7 h-7 rounded-full bg-[#DEBA7E] text-white flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[16px]">eco</span>
+</span>
+<span class="text-label-sm font-label-sm text-text-secondary group-hover:text-primary font-medium">Olive Laurel</span>
+<span class="text-[10px] text-text-muted">Classic</span>
+</div>
+<div class="p-3 rounded-lg border border-border bg-surface hover:border-gold/50 flex flex-col items-center text-center cursor-pointer transition-colors group">
+<span class="w-7 h-7 rounded-full bg-[#DEBA7E] text-white flex items-center justify-center mb-1 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+</span>
+<span class="text-label-sm font-label-sm text-text-secondary group-hover:text-primary font-medium">Fleur-de-Lis</span>
+<span class="text-[10px] text-text-muted">Heraldic</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Security Badge -->
+<div class="flex items-center gap-3 text-text-muted text-body-sm font-body-sm pt-2">
+<span class="material-symbols-outlined text-accent text-[20px]">lock_reset</span>
+<span>All consignments hand-assembled under archival climate controls in our atelier vault.</span>
+</div>
+</div>
+<!-- ======================================================================= -->
+<!-- RIGHT COLUMN: Live Calligraphy Card Preview & Summary (5 Cols)           -->
+<!-- ======================================================================= -->
+<div class="lg:col-span-5 p-6 md:p-8 lg:p-10 bg-surface flex flex-col justify-between space-y-8">
+<div>
+<!-- Header for Sentiment Card -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent text-[20px]">history_edu</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Live Calligraphy Dedication</h2>
+</div>
+<span class="text-label-sm font-label-sm text-accent bg-accent-light px-2.5 py-0.5 rounded-full font-semibold">
+                Archival Cotton 320gsm
+              </span>
+</div>
+<!-- Realistic Deckle-Edged Keepsake Card Preview -->
+<div class="deckle-card rounded-xl p-7 md:p-8 border border-[#e2d7c5] relative overflow-hidden mb-5">
+<!-- Watermark Subtle Brand Seal Background -->
+<div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+<span class="font-headline-display text-[160px] text-primary">PP</span>
+</div>
+<!-- Card Header metadata -->
+<div class="flex justify-between items-center text-[10px] uppercase tracking-widest text-[#9b8d78] mb-6 font-label-sm">
+<span>Hand-Penned Inscription</span>
+<span>Chancery Flourish</span>
+</div>
+<!-- Calligraphy Text Body -->
+<div class="relative z-10 text-[#3d271d] font-calligraphy text-2xl md:text-3xl leading-relaxed tracking-wide space-y-4">
+<p>Dearest Aurelia,</p>
+<p class="indent-4">
+                  May this milestone year bring you the quiet joy, radiant wonder, and beauty you so effortlessly give to the world.
+                </p>
+<p class="text-right pt-2 pr-6">
+                  With everlasting admiration and love,<br/>
+<span class="text-3xl">Julian</span>
+</p>
+</div>
+<!-- Wax Seal Medallion Overlap at Corner -->
+<div class="absolute bottom-4 right-4 z-20 flex flex-col items-center">
+<div class="wax-seal w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-[#e8c68c]/60 transform rotate-12 hover:rotate-0 transition-transform">
+<span class="text-amber-950 font-bold font-headline-md text-sm tracking-wider drop-shadow-sm">PP</span>
+</div>
+</div>
+</div>
+<!-- Card Customization Micro-Actions -->
+<div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-label-sm font-label-sm text-text-secondary hover:text-accent hover:border-accent transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+                Edit Inscription
+              </button>
+<div class="inline-flex items-center gap-1 text-label-sm font-label-sm text-text-muted">
+<span>Style:</span>
+<button class="text-primary font-semibold underline decoration-accent underline-offset-4 hover:text-accent" type="button">
+                  Chancery Cursive
+                </button>
+<span class="text-border">|</span>
+<button class="text-text-muted hover:text-primary transition-colors" type="button">
+                  Copperplate
+                </button>
+</div>
+</div>
+<!-- Financial Consignment Breakdown -->
+<div class="border-t border-border pt-6 space-y-3">
+<h3 class="font-headline-sm text-body-lg text-primary font-bold mb-2">Consignment Accounting</h3>
+<div class="flex justify-between items-center text-body-md font-body-md text-text-secondary">
+<span>Curated Treasures Subtotal (3 items)</span>
+<span class="font-semibold text-primary font-body-md">$600.00</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span>Bespoke Lavender Silk Keepsake Box</span>
+<span class="material-symbols-outlined text-gold text-[16px]">verified</span>
+</div>
+<span class="text-accent font-semibold font-body-md">Complimentary ($0.00)</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span>Hand-Penned Archival Calligraphy</span>
+<span class="material-symbols-outlined text-gold text-[16px]">verified</span>
+</div>
+<span class="text-accent font-semibold font-body-md">Complimentary ($0.00)</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-text-secondary">
+<div class="flex items-center gap-1.5">
+<span>Climate-Guaranteed Overnight Courier</span>
+<span class="text-[11px] font-label-sm bg-surface-subtle px-1.5 py-0.5 rounded text-text-muted">Priority</span>
+</div>
+<span class="font-semibold text-primary font-body-md">$9.99</span>
+</div>
+<!-- Grand Total Accentuated Banner -->
+<div class="border-t border-border pt-4 mt-2 flex justify-between items-baseline">
+<div>
+<span class="font-headline-sm text-headline-sm text-primary">Consignment Total</span>
+<span class="block text-label-sm font-label-sm text-text-muted">All duties, insured transit &amp; tax included</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-primary font-bold tracking-tight">
+                  $609.99
+                </span>
+</div>
+</div>
+</div>
+<!-- Checkout CTA & Luxury Assurances -->
+<div class="space-y-4 pt-6">
+<!-- Primary Action Button -->
+<button class="w-full py-4 px-8 rounded-full bg-accent hover:bg-accent-hover text-text-inverse font-label-md text-label-md tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 group" type="button">
+<span>Proceed to Recipient Coordinates &amp; Dispatch</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1 text-[20px]">
+                arrow_forward
+              </span>
+</button>
+<!-- White-Glove Guarantee Hallmarks -->
+<div class="grid grid-cols-3 gap-2 pt-2 text-center border-t border-border/80">
+<div class="p-2 flex flex-col items-center">
+<span class="material-symbols-outlined text-accent text-[20px] mb-1">thermostat</span>
+<span class="text-[11px] font-label-sm text-primary font-semibold">Temperature Controlled</span>
+<span class="text-[10px] text-text-muted">Overnight Courier</span>
+</div>
+<div class="p-2 flex flex-col items-center">
+<span class="material-symbols-outlined text-accent text-[20px] mb-1">draw</span>
+<span class="text-[11px] font-label-sm text-primary font-semibold">Archival Ink</span>
+<span class="text-[10px] text-text-muted">Iron-Gall Guarantee</span>
+</div>
+<div class="p-2 flex flex-col items-center">
+<span class="material-symbols-outlined text-accent text-[20px] mb-1">sentiment_very_satisfied</span>
+<span class="text-[11px] font-label-sm text-primary font-semibold">Discreet Unboxing</span>
+<span class="text-[10px] text-text-muted">Pristine Presentation</span>
+</div>
+</div>
+<!-- Footer copyright imprint -->
+<div class="text-center pt-2">
+<p class="text-[11px] font-body-sm text-text-muted">
+                © 2025 PresentPerfect Atelier. All rights reserved. Handcrafted luxury gifting.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

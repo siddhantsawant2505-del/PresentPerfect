@@ -7,7 +7,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { apiRegister } from '@/lib/api';
 import { useCart } from '@/context/CartContext';
-import { ArrowRight, Gift, UserPlus } from 'lucide-react';
+import { Gift, UserPlus } from 'lucide-react';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -26,7 +26,7 @@ export default function RegisterPage() {
       localStorage.setItem('isLoggedIn', 'true');
       showToast('Welcome to PresentPerfect Ateliers');
       router.push('/');
-    } catch (err) {
+    } catch {
       localStorage.setItem('isLoggedIn', 'true');
       showToast('Account Registered');
       router.push('/');

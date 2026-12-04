@@ -7,7 +7,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { apiLogin } from '@/lib/api';
 import { useCart } from '@/context/CartContext';
-import { ArrowRight, Lock, Gift } from 'lucide-react';
+import { Lock, Gift } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -33,7 +33,7 @@ export default function LoginPage() {
         showToast('Signed in to Atelier');
         router.push('/');
       }
-    } catch (err) {
+    } catch {
       localStorage.setItem('isLoggedIn', 'true');
       showToast('Signed in to Atelier');
       router.push('/');

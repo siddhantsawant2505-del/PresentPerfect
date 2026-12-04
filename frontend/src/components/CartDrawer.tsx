@@ -3,10 +3,11 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
+import { formatPrice } from '@/lib/catalog';
 import { X, ArrowRight, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
 
 export default function CartDrawer() {
-  const { cart, subtotal, isDrawerOpen, closeDrawer, addToCart, removeFromCart } = useCart();
+  const { cart, subtotal, isDrawerOpen, closeDrawer, addToCart, updateQuantity } = useCart();
 
   // Handle escape key
   useEffect(() => {
@@ -102,14 +103,14 @@ export default function CartDrawer() {
                     {item.name}
                   </h4>
                   <div className="text-xs font-bold text-[#6E39C4] mt-0.5 tabular-nums">
-                    ${Number(item.price).toFixed(2)}
+                    {formatPrice(item.price)}
                   </div>
                 </div>
 
                 {/* Tactile Quantity Stepper */}
                 <div className="flex items-center gap-2 bg-[#FAF8FD] border border-[#EBE4F2] rounded-full px-2 py-1">
                   <button
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() => updateQuantity(item.id, -1)}
                     className="w-5 h-5 rounded-full hover:bg-white flex items-center justify-center text-[#8C7F9D] hover:text-[#B83A3A] transition-colors press-icon cursor-pointer"
                     aria-label="Decrease quantity"
                   >
@@ -145,7 +146,7 @@ export default function CartDrawer() {
                 Box Subtotal
               </span>
               <span className="text-xl font-bold text-[#1E142B] tabular-nums">
-                ${subtotal.toFixed(2)}
+                {formatPrice(subtotal)}
               </span>
             </div>
 

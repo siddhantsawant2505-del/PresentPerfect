@@ -1,19 +1,37 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import { Gift, ShoppingBag, Search, ChevronDown, User, LogOut, Check } from 'lucide-react';
+import { CATEGORIES } from '@/lib/catalog';
+import { Gift, ShoppingBag, Search, ChevronDown, User, LogOut } from 'lucide-react';
 
 interface NavbarProps {
   onSearch?: (query: string) => void;
+}
+
+const AUTH_EVENT = 'presentperfect-auth-change';
+
+function subscribeToAuth(callback: () => void) {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('storage', callback);
+  window.addEventListener(AUTH_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(AUTH_EVENT, callback);
+  };
+}
+
+function getAuthSnapshot(): boolean {
+  if (typeof window === 'undefined') return false;
+  return localStorage.getItem('isLoggedIn') === 'true';
 }
 
 export default function Navbar({ onSearch }: NavbarProps) {
   const { cartCount, openDrawer } = useCart();
   const [searchQuery, setSearchQuery] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const isLoggedIn = useSyncExternalStore(subscribeToAuth, getAuthSnapshot, () => false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -22,7 +40,6 @@ export default function Navbar({ onSearch }: NavbarProps) {
       setIsScrolled(window.scrollY > 15);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    setIsLoggedIn(localStorage.getItem('isLoggedIn') === 'true');
 
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -45,17 +62,9 @@ export default function Navbar({ onSearch }: NavbarProps) {
 
   const handleLogout = () => {
     localStorage.removeItem('isLoggedIn');
-    setIsLoggedIn(false);
+    window.dispatchEvent(new Event(AUTH_EVENT));
     window.location.reload();
   };
-
-  const categoryLinks = [
-    { name: 'Haute Luxury & Keepsakes', slug: 'luxury', desc: 'Handcrafted watches, Italian leather, crystal' },
-    { name: 'Artisanal & Studio Craft', slug: 'handmade', desc: 'Master joinery walnut boxes & Belgian linen' },
-    { name: 'Grand Cru Chocolates', slug: 'chocolate', desc: 'Single-origin Belgian pralines & truffles' },
-    { name: 'Bespoke Personalized Gifts', slug: 'personalized', desc: 'Engraved pens, etched crystal & monograms' },
-    { name: 'Mulberry Silk & Adornments', slug: 'fashion', desc: 'Fine silk twill, rose vermeil & classic timepieces' },
-  ];
 
   return (
     <>
@@ -128,18 +137,18 @@ export default function Navbar({ onSearch }: NavbarProps) {
                     Signature Vaults
                   </div>
                   <div className="pt-1.5 space-y-0.5">
-                    {categoryLinks.map((cat) => (
+                    {CATEGORIES.map((cat) => (
                       <Link
-                        key={cat.slug}
-                        href={`/categories?category=${cat.slug}`}
+                        key={cat.id}
+                        href={`/categories?category=${cat.id}`}
                         onClick={() => setCategoriesOpen(false)}
                         className="group flex flex-col px-3 py-2 rounded-xl hover:bg-[#F7F3FC] transition-colors press-tactile"
                       >
                         <span className="text-[12.5px] font-semibold text-[#1E142B] group-hover:text-[#6E39C4] transition-colors">
-                          {cat.name}
+                          {cat.navName}
                         </span>
                         <span className="text-[11px] text-[#8C7F9D] line-clamp-1 mt-0.5">
-                          {cat.desc}
+                          {cat.navDesc}
                         </span>
                       </Link>
                     ))}

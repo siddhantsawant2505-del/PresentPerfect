@@ -4,9 +4,13 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import OrderSummaryBreakdown from '@/components/OrderSummaryBreakdown';
 import { useCart } from '@/context/CartContext';
-import { createOrder } from '@/lib/api';
-import { ShieldCheck, ArrowRight, Feather, Lock, CreditCard } from 'lucide-react';
+import { archiveLocalOrder, createOrder } from '@/lib/api';
+import { calculateOrderTotals, formatPrice } from '@/lib/catalog';
+import { ShieldCheck, Feather, Lock } from 'lucide-react';
+
+type PaymentMethod = 'card' | 'paypal' | 'bank';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -16,10 +20,10 @@ export default function CheckoutPage() {
   const [deliveryDate, setDeliveryDate] = useState('');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [calligraphyNote, setCalligraphyNote] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'card' | 'paypal' | 'bank'>('card');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
   const [submitting, setSubmitting] = useState(false);
 
-  const grandTotal = subtotal + (cart.length > 0 ? 9.99 : 0);
+  const { courierShipping, grandTotal } = calculateOrderTotals(cart.length, subtotal);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,6 +33,7 @@ export default function CheckoutPage() {
     }
 
     setSubmitting(true);
+    let savedLocallyOnly = false;
 
     try {
       await createOrder({
@@ -40,37 +45,23 @@ export default function CheckoutPage() {
         total_amount: grandTotal,
         payment_method: paymentMethod === 'card' ? 'Credit Card' : paymentMethod === 'paypal' ? 'PayPal' : 'Bank Wire',
       });
-
-      const existing = JSON.parse(localStorage.getItem('orders') || '[]');
-      existing.push({
-        recipient: recipientName,
-        items: cart,
-        total: `$${grandTotal.toFixed(2)}`,
-        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-        status: 'Preparing Signature Lavender Packaging',
-      });
-      localStorage.setItem('orders', JSON.stringify(existing));
-
-      clearCart();
-      showToast('Consignment Confirmed');
-      router.push('/orders');
     } catch (err) {
       console.error('Error creating order:', err);
-      const existing = JSON.parse(localStorage.getItem('orders') || '[]');
-      existing.push({
-        recipient: recipientName,
-        items: cart,
-        total: `$${grandTotal.toFixed(2)}`,
-        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-        status: 'Preparing Signature Lavender Packaging',
-      });
-      localStorage.setItem('orders', JSON.stringify(existing));
-      clearCart();
-      showToast('Consignment Confirmed (Local Archive)');
-      router.push('/orders');
-    } finally {
-      setSubmitting(false);
+      savedLocallyOnly = true;
     }
+
+    archiveLocalOrder({
+      recipient: recipientName,
+      items: cart,
+      total: formatPrice(grandTotal),
+      date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      status: 'Preparing Signature Lavender Packaging',
+    });
+
+    clearCart();
+    showToast(savedLocallyOnly ? 'Consignment Confirmed (Local Archive)' : 'Consignment Confirmed');
+    setSubmitting(false);
+    router.push('/orders');
   };
 
   return (
@@ -174,15 +165,17 @@ export default function CheckoutPage() {
                 3. Payment Method
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { id: 'card', label: 'Credit Card / Apple Pay' },
-                  { id: 'paypal', label: 'PayPal Checkout' },
-                  { id: 'bank', label: 'Direct Bank Wire' },
-                ].map((item) => (
+                {(
+                  [
+                    { id: 'card', label: 'Credit Card / Apple Pay' },
+                    { id: 'paypal', label: 'PayPal Checkout' },
+                    { id: 'bank', label: 'Direct Bank Wire' },
+                  ] as Array<{ id: PaymentMethod; label: string }>
+                ).map((item) => (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setPaymentMethod(item.id as any)}
+                    onClick={() => setPaymentMethod(item.id)}
                     className={`py-3 px-4 rounded-xl text-xs font-semibold border transition-colors press-tactile cursor-pointer text-left ${
                       paymentMethod === item.id
                         ? 'bg-[#1E142B] text-white border-[#1E142B] shadow-xs'
@@ -219,32 +212,12 @@ export default function CheckoutPage() {
               ))}
             </div>
 
-            <div className="space-y-2.5 text-xs text-[#5D506F] pt-4 border-t border-[#F5F1FA]">
-              <div className="flex justify-between">
-                <span>Treasures Subtotal</span>
-                <span className="font-semibold text-[#1E142B] tabular-nums">${subtotal.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Maison Silk Packaging</span>
-                <span className="font-semibold text-[#257850]">Complimentary ($0.00)</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Handwritten Wax-Sealed Note</span>
-                <span className="font-semibold text-[#257850]">Complimentary ($0.00)</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Climate Courier</span>
-                <span className="font-semibold text-[#1E142B] tabular-nums">
-                  ${(cart.length > 0 ? 9.99 : 0).toFixed(2)}
-                </span>
-              </div>
-              <div className="pt-3 border-t border-[#EBE4F2] flex justify-between items-center text-sm">
-                <span className="font-bold text-[#1E142B]">Grand Total</span>
-                <span className="text-2xl font-bold text-[#6E39C4] tabular-nums">
-                  ${grandTotal.toFixed(2)}
-                </span>
-              </div>
-            </div>
+            <OrderSummaryBreakdown
+              subtotal={subtotal}
+              courierShipping={courierShipping}
+              grandTotal={grandTotal}
+              className="pt-4"
+            />
 
             <button
               type="submit"

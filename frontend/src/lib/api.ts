@@ -1,6 +1,7 @@
-import { Gift, Order, User } from '@/types';
+import { Gift, LocalOrder, Order } from '@/types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
+const LOCAL_ORDERS_KEY = 'orders';
 
 // Fallback catalog in case Django API is starting up
 export const FALLBACK_GIFTS: Gift[] = [
@@ -45,8 +46,9 @@ export async function fetchGifts(category?: string, occasion?: string, search?: 
 
     if (!res.ok) throw new Error('API response not ok');
     const data = await res.json();
-    const rawList = data.results || (Array.isArray(data) ? data : []);
-    return rawList.map((item: any) => ({
+    const rawList: Array<Omit<Gift, 'price'> & { price: number | string }> =
+      data.results || (Array.isArray(data) ? data : []);
+    return rawList.map((item) => ({
       ...item,
       price: typeof item.price === 'number' ? item.price : Number(item.price) || 0,
     }));
@@ -84,9 +86,30 @@ export async function fetchOrders(): Promise<Order[]> {
     if (!res.ok) throw new Error('Failed to fetch orders');
     const data = await res.json();
     return data.orders || [];
-  } catch (e) {
+  } catch {
     return [];
   }
+}
+
+export function readLocalOrders(): LocalOrder[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = localStorage.getItem(LOCAL_ORDERS_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? (parsed as LocalOrder[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function archiveLocalOrder(order: LocalOrder): void {
+  const existing = readLocalOrders();
+  existing.push(order);
+  localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(existing));
+}
+
+export function clearLocalOrders(): void {
+  localStorage.removeItem(LOCAL_ORDERS_KEY);
 }
 
 export async function apiLogin(credentials: { username: string; password: string }) {

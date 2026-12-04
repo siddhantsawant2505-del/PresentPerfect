@@ -13,7 +13,6 @@ import { fetchGifts } from '@/lib/api';
 
 export default function Home() {
   const [gifts, setGifts] = useState<Gift[]>([]);
-  const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('all');
   const [activeOccasion, setActiveOccasion] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -21,18 +20,15 @@ export default function Home() {
   // Fetch gifts on filter change
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
 
     fetchGifts(activeCategory, activeOccasion, searchQuery)
       .then((data) => {
         if (isMounted) {
           setGifts(data);
-          setLoading(false);
         }
       })
       .catch((err) => {
         console.error('Error fetching gifts:', err);
-        if (isMounted) setLoading(false);
       });
 
     return () => {

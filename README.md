@@ -36,17 +36,18 @@ PresentPerfect/
 │   │   ├── context/
 │   │   │   └── CartContext.tsx        # Global Cart & Toast State
 │   │   ├── lib/
-│   │   │   └── api.ts                 # REST API Client & Fallbacks
+│   │   │   ├── api.ts                 # REST API Client & Fallbacks
+│   │   │   └── catalog.ts             # Shared Categories, Occasions & Pricing Helpers
 │   │   └── types/
 │   │       └── index.ts               # TypeScript Interfaces
 │   └── public/images/                 # Curated High-Res Gift Images
 │
-├── Qpage/                             # Server-side Django Application
-│   ├── models.py                      # Item, Order, CartUser Models
+├── Qpage/                             # Server-side Django REST Backend
+│   ├── models.py                      # Item & Order Models
 │   ├── serializers.py                 # DRF Serializers
 │   ├── api_views.py                   # REST API Endpoints
-│   ├── views.py                       # Template Views (Fallback)
-│   └── urls.py                        # API & Web Routes
+│   ├── tests.py                       # API Integration Tests
+│   └── urls.py                        # API Routes
 │
 ├── PresentPerfect/                    # Django Core Configuration
 │   ├── settings.py                    # CORS & DRF Settings

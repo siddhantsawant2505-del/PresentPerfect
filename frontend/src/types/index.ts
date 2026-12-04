@@ -33,8 +33,10 @@ export interface Order {
   timestamp: string;
 }
 
-export interface User {
-  id: number;
-  username: string;
-  email: string;
+export interface LocalOrder {
+  recipient: string;
+  items: CartItem[];
+  total: string;
+  date: string;
+  status: string;
 }

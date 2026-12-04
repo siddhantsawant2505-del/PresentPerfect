@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Gift } from '@/types';
 import { useCart } from '@/context/CartContext';
+import { CATEGORIES, OCCASIONS, formatPrice } from '@/lib/catalog';
 import { Check, Plus, Sparkles, Filter } from 'lucide-react';
 
 interface CatalogProps {
@@ -33,20 +34,12 @@ export default function Catalog({
 
   const categories = [
     { id: 'all', label: 'All Treasures' },
-    { id: 'luxury', label: 'Haute Luxury' },
-    { id: 'handmade', label: 'Artisanal Crafts' },
-    { id: 'chocolate', label: 'Fine Chocolates' },
-    { id: 'personalized', label: 'Engraved Keepsakes' },
-    { id: 'fashion', label: 'Silk & Accessories' },
+    ...CATEGORIES.map(({ id, label }) => ({ id, label })),
   ];
 
   const occasions = [
     { id: 'all', label: 'All Occasions' },
-    { id: 'anniversary', label: 'Anniversary' },
-    { id: 'birthday', label: 'Birthday' },
-    { id: 'wedding', label: 'Wedding' },
-    { id: 'holidays', label: 'Holidays' },
-    { id: 'graduation', label: 'Graduation' },
+    ...OCCASIONS.map(({ id, label }) => ({ id, label })),
   ];
 
   return (
@@ -110,7 +103,7 @@ export default function Catalog({
           </div>
           <h3 className="font-serif text-lg font-bold text-[#1E142B] mb-1.5">No Matching Treasures</h3>
           <p className="text-xs text-[#5D506F] leading-relaxed mb-6">
-            We couldn't find items matching both selections. Adjust your celebration filter or view all pieces.
+            We couldn&apos;t find items matching both selections. Adjust your celebration filter or view all pieces.
           </p>
           <button
             onClick={() => {
@@ -174,7 +167,7 @@ export default function Catalog({
                       Price
                     </span>
                     <span className="text-base font-bold text-[#1E142B] tabular-nums">
-                      ${Number(gift.price).toFixed(2)}
+                      {formatPrice(gift.price)}
                     </span>
                   </div>
 

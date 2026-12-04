@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useCart } from '@/context/CartContext';
-import { Gift, CheckCircle2 } from 'lucide-react';
+import { Gift } from 'lucide-react';
 
 export default function ToastContainer() {
   const { toasts } = useCart();

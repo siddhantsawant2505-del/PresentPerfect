@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { CATEGORIES, OCCASIONS } from '@/lib/catalog';
 import { Gift } from 'lucide-react';
 
 export default function Footer() {
@@ -31,11 +32,13 @@ export default function Footer() {
               Signature Vaults
             </h5>
             <ul className="space-y-2.5 text-xs text-[#5D506F]">
-              <li><Link href="/categories?category=luxury" className="hover:text-[#6E39C4] transition-colors">Haute Luxury & Heirlooms</Link></li>
-              <li><Link href="/categories?category=handmade" className="hover:text-[#6E39C4] transition-colors">Artisanal Studio Ceramics</Link></li>
-              <li><Link href="/categories?category=chocolate" className="hover:text-[#6E39C4] transition-colors">Grand Cru Chocolates</Link></li>
-              <li><Link href="/categories?category=personalized" className="hover:text-[#6E39C4] transition-colors">Monogrammed Keepsakes</Link></li>
-              <li><Link href="/categories?category=fashion" className="hover:text-[#6E39C4] transition-colors">Mulberry Silk Accents</Link></li>
+              {CATEGORIES.map((cat) => (
+                <li key={cat.id}>
+                  <Link href={`/categories?category=${cat.id}`} className="hover:text-[#6E39C4] transition-colors">
+                    {cat.footerLabel}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -45,11 +48,13 @@ export default function Footer() {
               Celebrations
             </h5>
             <ul className="space-y-2.5 text-xs text-[#5D506F]">
-              <li><Link href="/categories?occasion=anniversary" className="hover:text-[#6E39C4] transition-colors">Romantic Anniversaries</Link></li>
-              <li><Link href="/categories?occasion=birthday" className="hover:text-[#6E39C4] transition-colors">Milestone Birthdays</Link></li>
-              <li><Link href="/categories?occasion=wedding" className="hover:text-[#6E39C4] transition-colors">Grand Nuptials</Link></li>
-              <li><Link href="/categories?occasion=holidays" className="hover:text-[#6E39C4] transition-colors">Winter Holidays</Link></li>
-              <li><Link href="/categories?occasion=graduation" className="hover:text-[#6E39C4] transition-colors">Academic Honors</Link></li>
+              {OCCASIONS.map((occ) => (
+                <li key={occ.id}>
+                  <Link href={`/categories?occasion=${occ.id}`} className="hover:text-[#6E39C4] transition-colors">
+                    {occ.footerLabel}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

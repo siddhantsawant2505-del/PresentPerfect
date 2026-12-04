@@ -1,5 +1,6 @@
+from decimal import Decimal, InvalidOperation
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import authenticate, login, logout
@@ -132,29 +133,39 @@ def api_logout(request):
 @permission_classes([AllowAny])
 def api_orders(request):
     """
-    GET: Retrieve order history.
+    GET: Retrieve authenticated patron's order history (returns empty list for unauthenticated callers).
     POST: Create a celebration order with gift items, recipient info, and packaging.
     """
     if request.method == 'GET':
         if request.user.is_authenticated:
             orders = Order.objects.filter(user=request.user)
         else:
-            orders = Order.objects.all()[:15]
+            orders = Order.objects.none()
         serializer = OrderSerializer(orders, many=True)
         return Response({'status': 'success', 'orders': serializer.data})
 
     elif request.method == 'POST':
         data = request.data
         cart = data.get('cart', [])
-        total_amount = data.get('totalAmount', 0)
-        recipient_name = data.get('recipientName', '')
-        delivery_date = data.get('deliveryDate', '')
-        delivery_address = data.get('deliveryAddress', '')
-        calligraphy_note = data.get('calligraphyNote', '')
-        payment_method = data.get('paymentMethod', 'Credit Card')
+        raw_total = data.get('total_amount')
+        if raw_total is None:
+            raw_total = data.get('totalAmount', 0)
 
-        if not cart:
+        recipient_name = data.get('recipient_name') or data.get('recipientName', '')
+        delivery_date = data.get('delivery_date') or data.get('deliveryDate', '')
+        delivery_address = data.get('delivery_address') or data.get('deliveryAddress', '')
+        calligraphy_note = data.get('calligraphy_note') or data.get('calligraphyNote', '')
+        payment_method = data.get('payment_method') or data.get('paymentMethod', 'Credit Card')
+
+        if not isinstance(cart, list) or not cart:
             return Response({'status': 'error', 'message': 'Gift box is empty'}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            total_amount = Decimal(str(raw_total))
+            if total_amount < 0:
+                raise InvalidOperation('Negative total')
+        except (InvalidOperation, ValueError, TypeError):
+            return Response({'status': 'error', 'message': 'Invalid total amount'}, status=status.HTTP_400_BAD_REQUEST)
 
         order = Order.objects.create(
             user=request.user if request.user.is_authenticated else None,

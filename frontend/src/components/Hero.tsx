@@ -1,19 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { useCart } from '@/context/CartContext';
 import { FALLBACK_GIFTS } from '@/lib/api';
-import { Gift, ArrowRight, Sparkles, Check, Bookmark, Heart } from 'lucide-react';
+import { OCCASIONS, formatPrice } from '@/lib/catalog';
+import { Gift, ArrowRight, Sparkles, Check } from 'lucide-react';
 
 interface HeroProps {
   onSelectOccasion?: (occ: string) => void;
 }
 
+type RibbonColor = 'amethyst' | 'gold' | 'blush';
+type HeroCategory = 'luxury' | 'handmade' | 'chocolate' | 'personalized';
+
 export default function Hero({ onSelectOccasion }: HeroProps) {
   const { addToCart } = useCart();
-  const [activeCategory, setActiveCategory] = useState<'luxury' | 'handmade' | 'chocolate' | 'personalized'>('luxury');
-  const [ribbonColor, setRibbonColor] = useState<'amethyst' | 'gold' | 'blush'>('amethyst');
+  const [activeCategory, setActiveCategory] = useState<HeroCategory>('luxury');
+  const [ribbonColor, setRibbonColor] = useState<RibbonColor>('amethyst');
   const [boxStyle, setBoxStyle] = useState<'lavender' | 'walnut'>('lavender');
   const [isAdded, setIsAdded] = useState(false);
   const [isMorphing, setIsMorphing] = useState(false);
@@ -40,7 +43,7 @@ export default function Hero({ onSelectOccasion }: HeroProps) {
     setTimeout(() => setIsAdded(false), 1400);
   };
 
-  const ribbons = [
+  const ribbons: Array<{ id: RibbonColor; name: string; bg: string; border: string }> = [
     { id: 'amethyst', name: 'Amethyst Silk', bg: 'bg-[#6E39C4]', border: 'border-[#6E39C4]' },
     { id: 'gold', name: 'Imperial Champagne', bg: 'bg-[#C29352]', border: 'border-[#C29352]' },
     { id: 'blush', name: 'Petal Rose Silk', bg: 'bg-[#D9A3B5]', border: 'border-[#D9A3B5]' },
@@ -99,19 +102,13 @@ export default function Hero({ onSelectOccasion }: HeroProps) {
               <span className="text-[11px] text-[#8C7F9D]">Tap to filter catalog instantly</span>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              {[
-                { label: 'Anniversary', occ: 'anniversary' },
-                { label: 'Birthday Milestone', occ: 'birthday' },
-                { label: 'Grand Wedding', occ: 'wedding' },
-                { label: 'Winter Holidays', occ: 'holidays' },
-                { label: 'Graduation', occ: 'graduation' },
-              ].map(({ label, occ }) => (
+              {OCCASIONS.map(({ id, heroLabel }) => (
                 <button
-                  key={occ}
-                  onClick={() => onSelectOccasion && onSelectOccasion(occ)}
+                  key={id}
+                  onClick={() => onSelectOccasion && onSelectOccasion(id)}
                   className="bg-white hover:bg-[#F2ECFA] hover:text-[#6E39C4] text-[#5D506F] border border-[#EBE4F2] hover:border-[#6E39C4]/40 px-3.5 py-1.5 rounded-full text-xs font-medium press-tactile cursor-pointer"
                 >
-                  {label}
+                  {heroLabel}
                 </button>
               ))}
             </div>
@@ -198,7 +195,7 @@ export default function Hero({ onSelectOccasion }: HeroProps) {
               </div>
               <div className="text-right shrink-0">
                 <div className="text-xl font-bold text-[#1E142B] tabular-nums">
-                  ${Number(currentItem.price).toFixed(2)}
+                  {formatPrice(currentItem.price)}
                 </div>
                 <div className="text-[10.5px] text-[#257850] font-semibold">
                   In Stock · Ready to Ship
@@ -217,7 +214,7 @@ export default function Hero({ onSelectOccasion }: HeroProps) {
                   {ribbons.map((r) => (
                     <button
                       key={r.id}
-                      onClick={() => setRibbonColor(r.id as any)}
+                      onClick={() => setRibbonColor(r.id)}
                       className={`w-6 h-6 rounded-full ${r.bg} transition-transform press-icon cursor-pointer flex items-center justify-center ${
                         ribbonColor === r.id ? 'ring-2 ring-offset-2 ring-[#1E142B] scale-110' : 'opacity-70 hover:opacity-100'
                       }`}
@@ -276,7 +273,7 @@ export default function Hero({ onSelectOccasion }: HeroProps) {
               ) : (
                 <>
                   <Gift className="w-4 h-4 text-[#E7C58E]" />
-                  <span>Curate This Set · ${Number(currentItem.price).toFixed(2)}</span>
+                  <span>Curate This Set · {formatPrice(currentItem.price)}</span>
                 </>
               )}
             </button>

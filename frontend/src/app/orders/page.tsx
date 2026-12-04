@@ -4,34 +4,36 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { fetchOrders } from '@/lib/api';
-import { Sparkles, PackageCheck, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
+import { clearLocalOrders, fetchOrders, readLocalOrders } from '@/lib/api';
+import { formatPrice } from '@/lib/catalog';
+import { CartItem, LocalOrder, Order } from '@/types';
+import { ArrowRight, Clock } from 'lucide-react';
+
+type OrderRecord = Partial<Order> & Partial<LocalOrder>;
 
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchOrders()
       .then((apiOrders) => {
-        const localOrders = JSON.parse(localStorage.getItem('orders') || '[]');
         if (apiOrders && apiOrders.length > 0) {
           setOrders(apiOrders);
         } else {
-          setOrders(localOrders);
+          setOrders(readLocalOrders());
         }
         setLoading(false);
       })
       .catch(() => {
-        const localOrders = JSON.parse(localStorage.getItem('orders') || '[]');
-        setOrders(localOrders);
+        setOrders(readLocalOrders());
         setLoading(false);
       });
   }, []);
 
   const handleClearHistory = () => {
     if (confirm('Clear local order archive?')) {
-      localStorage.removeItem('orders');
+      clearLocalOrders();
       setOrders([]);
     }
   };
@@ -120,7 +122,7 @@ export default function OrdersPage() {
                       Curated Keepsakes ({items.length})
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {items.map((item: any, iIdx: number) => (
+                      {items.map((item: CartItem, iIdx: number) => (
                         <div
                           key={iIdx}
                           className="bg-[#FAF8FD] border border-[#EBE4F2] rounded-xl p-3 flex justify-between items-center text-xs"
@@ -129,7 +131,7 @@ export default function OrdersPage() {
                             {item.name} (x{item.quantity || 1})
                           </span>
                           <span className="font-bold text-[#6E39C4] tabular-nums shrink-0">
-                            ${((Number(item.price) || 0) * (Number(item.quantity) || 1)).toFixed(2)}
+                            {formatPrice((Number(item.price) || 0) * (Number(item.quantity) || 1))}
                           </span>
                         </div>
                       ))}

@@ -4,13 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import OrderSummaryBreakdown from '@/components/OrderSummaryBreakdown';
 import { useCart } from '@/context/CartContext';
-import { ArrowRight, Trash2, ArrowLeft, ShieldCheck, Gift, CheckCircle2 } from 'lucide-react';
+import { calculateOrderTotals, formatPrice } from '@/lib/catalog';
+import { ArrowRight, Trash2, ArrowLeft, ShieldCheck, Gift } from 'lucide-react';
 
 export default function CartPage() {
   const { cart, subtotal, updateQuantity, removeFromCart } = useCart();
-  const courierShipping = cart.length > 0 ? 9.99 : 0;
-  const grandTotal = subtotal + courierShipping;
+  const { courierShipping, grandTotal } = calculateOrderTotals(cart.length, subtotal);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8FD]">
@@ -65,7 +66,7 @@ export default function CartPage() {
                         {item.name}
                       </h4>
                       <p className="text-xs font-bold text-[#6E39C4] tabular-nums">
-                        ${Number(item.price).toFixed(2)}
+                        {formatPrice(item.price)}
                       </p>
                     </div>
 
@@ -91,7 +92,7 @@ export default function CartPage() {
                     {/* Total item cost */}
                     <div className="text-right min-w-16">
                       <span className="text-sm font-bold text-[#1E142B] tabular-nums">
-                        ${(Number(item.price) * item.quantity).toFixed(2)}
+                        {formatPrice(Number(item.price) * item.quantity)}
                       </span>
                     </div>
 
@@ -126,30 +127,11 @@ export default function CartPage() {
               </div>
             </div>
 
-            <div className="space-y-3 text-xs text-[#5D506F] pt-2 border-t border-[#F5F1FA]">
-              <div className="flex justify-between items-center">
-                <span>Treasures Subtotal</span>
-                <span className="font-semibold text-[#1E142B] tabular-nums">${subtotal.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>Maison Silk Presentation</span>
-                <span className="font-semibold text-[#257850]">Complimentary ($0.00)</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>Handwritten Wax-Sealed Note</span>
-                <span className="font-semibold text-[#257850]">Complimentary ($0.00)</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>Expedited Climate Courier</span>
-                <span className="font-semibold text-[#1E142B] tabular-nums">${courierShipping.toFixed(2)}</span>
-              </div>
-              <div className="pt-3 border-t border-[#EBE4F2] flex justify-between items-center text-sm">
-                <span className="font-bold text-[#1E142B]">Grand Total</span>
-                <span className="text-2xl font-bold text-[#6E39C4] tabular-nums">
-                  ${grandTotal.toFixed(2)}
-                </span>
-              </div>
-            </div>
+            <OrderSummaryBreakdown
+              subtotal={subtotal}
+              courierShipping={courierShipping}
+              grandTotal={grandTotal}
+            />
 
             {cart.length > 0 ? (
               <Link

@@ -1,17 +1,27 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Check, Compass, SlidersHorizontal } from 'lucide-react';
+import { Sparkles, ArrowRight, Check, Compass } from 'lucide-react';
 import { FALLBACK_GIFTS } from '@/lib/api';
+import { CATEGORIES, OCCASIONS, formatPrice } from '@/lib/catalog';
 import { useCart } from '@/context/CartContext';
 
 interface ConciergeProps {
   onMatch: (criteria: { recipient: string; occasion: string; category: string }) => void;
 }
 
+type RecipientType = 'partner' | 'parents' | 'friend' | 'colleague';
+
+const RECIPIENTS: Array<{ id: RecipientType; label: string }> = [
+  { id: 'partner', label: 'Spouse & Partner' },
+  { id: 'parents', label: 'Parents & Family' },
+  { id: 'friend', label: 'Cherished Friend' },
+  { id: 'colleague', label: 'Mentor & Peer' },
+];
+
 export default function Concierge({ onMatch }: ConciergeProps) {
   const { addToCart } = useCart();
-  const [recipient, setRecipient] = useState<'partner' | 'parents' | 'friend' | 'colleague'>('partner');
+  const [recipient, setRecipient] = useState<RecipientType>('partner');
   const [occasion, setOccasion] = useState<string>('anniversary');
   const [category, setCategory] = useState<string>('luxury');
   const [matchedAdded, setMatchedAdded] = useState(false);
@@ -79,16 +89,11 @@ export default function Concierge({ onMatch }: ConciergeProps) {
                 1. Intended Recipient
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {[
-                  { id: 'partner', label: 'Spouse & Partner' },
-                  { id: 'parents', label: 'Parents & Family' },
-                  { id: 'friend', label: 'Cherished Friend' },
-                  { id: 'colleague', label: 'Mentor & Peer' },
-                ].map((item) => (
+                {RECIPIENTS.map((item) => (
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setRecipient(item.id as any)}
+                    onClick={() => setRecipient(item.id)}
                     className={`py-2 px-3 rounded-xl text-xs font-semibold text-center border transition-colors press-tactile cursor-pointer ${
                       recipient === item.id
                         ? 'bg-[#1E142B] text-white border-[#1E142B] shadow-xs'
@@ -107,13 +112,7 @@ export default function Concierge({ onMatch }: ConciergeProps) {
                 2. Celebratory Milestone
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                {[
-                  { id: 'anniversary', label: 'Anniversary' },
-                  { id: 'birthday', label: 'Birthday' },
-                  { id: 'wedding', label: 'Wedding' },
-                  { id: 'holidays', label: 'Holidays' },
-                  { id: 'graduation', label: 'Graduation' },
-                ].map((item) => (
+                {OCCASIONS.map((item) => (
                   <button
                     key={item.id}
                     type="button"
@@ -137,11 +136,7 @@ export default function Concierge({ onMatch }: ConciergeProps) {
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {[
-                  { id: 'luxury', label: 'Haute Luxury & Heirlooms' },
-                  { id: 'handmade', label: 'Artisanal Studio Crafts' },
-                  { id: 'chocolate', label: 'Belgian Confectionery' },
-                  { id: 'personalized', label: 'Engraved Keepsakes' },
-                  { id: 'fashion', label: 'Mulberry Silk & Accents' },
+                  ...CATEGORIES.map((c) => ({ id: c.id, label: c.conciergeLabel })),
                   { id: 'all', label: 'Any Masterpiece' },
                 ].map((item) => (
                   <button
@@ -197,7 +192,7 @@ export default function Concierge({ onMatch }: ConciergeProps) {
                   {recommendedGift.name}
                 </h4>
                 <div className="text-base font-bold text-[#1E142B] mt-1 tabular-nums">
-                  ${Number(recommendedGift.price).toFixed(2)}
+                  {formatPrice(recommendedGift.price)}
                 </div>
               </div>
             </div>
